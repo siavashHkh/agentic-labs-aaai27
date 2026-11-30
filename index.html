@@ -189,13 +189,16 @@ section.alt { background: var(--bg-alt); }
 @media (max-width: 860px) { .rev-grid { grid-template-columns: 1fr; gap: 28px; } }
 
 /* dates */
-.dates { max-width: 720px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
-.dates div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 22px; border-top: 1px solid var(--line); }
-.dates div:first-child { border-top: 0; }
-.dates > div > span:first-child { font-weight: 500; }
-.dates > div > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-.dates + h3 { margin-top: 1.75rem; }
-.note { color: var(--ink-3); font-size: .88rem; margin-top: 14px; }
+.date-table { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; background: var(--surface); }
+.date-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.date-table table { width: 100%; min-width: 570px; border-collapse: collapse; text-align: left; }
+.date-table th, .date-table td { padding: 10px 14px; }
+.date-table th { background: var(--bg-alt); font-size: .85rem; font-weight: 600; }
+.date-table td { border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.date-table td span { color: var(--ink-2); font-size: .85rem; }
+.date-milestones { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; font-size: .87rem; color: var(--ink-2); }
+.date-milestones dt, .date-milestones dd { display: inline; margin: 0; }
+.date-milestones dt { font-weight: 600; margin-right: 4px; }
 
 /* schedule */
 .schedule { display: grid; gap: 0; border-left: 2px solid var(--line); margin-left: 8px; max-width: 860px; }
@@ -397,47 +400,33 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <p class="eyebrow">Important dates</p>
       <h2>Timeline</h2>
     </div>
-    <div class="dates">
-      <div><span>Submission site</span><span><a href="https://openreview.net/group?id=AAAI.org/2027/Workshop/Agentic_Labs">OpenReview</a></span></div>
-      <div><span>Extended paper submission deadline</span><span><time datetime="2026-11-27T23:00:00-12:00">Fri, Nov 27, 2026 at 23:00 AoE</time><br><time datetime="2026-11-28T12:00:00+01:00">Sat, Nov 28, 2026 at 12:00 CET</time></span></div>
-      <div><span>Author notification</span><span class="tba">To be announced</span></div>
-      <div><span>Camera-ready deadline</span><span class="tba">TBA</span></div>
-      <div><span>Workshop day</span><span><time datetime="2027-02-23">Tuesday, February 23, 2027</time></span></div>
+    <div class="date-table" id="openreview-stages" tabindex="0" role="region" aria-label="OpenReview deadlines">
+      <table aria-label="OpenReview deadlines">
+        <thead>
+          <tr>
+            <th scope="col">Reviewer bids due</th>
+            <th scope="col">Papers due (extended)</th>
+            <th scope="col">Reviews due</th>
+            <th scope="col">Commenting closes</th>
+            <th scope="col">Organizer decisions due</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><time datetime="2026-11-27T07:00:00+02:00">Nov 27, 2026<br><span>07:00 EET</span></time></td>
+            <td><time datetime="2026-11-28T13:00:00+02:00">Nov 28, 2026<br><span>13:00 EET</span></time></td>
+            <td><time datetime="2026-12-25T07:00:00+02:00">Dec 25, 2026<br><span>07:00 EET</span></time></td>
+            <td><time datetime="2027-01-01T07:00:00+02:00">Jan 1, 2027<br><span>07:00 EET</span></time></td>
+            <td><time datetime="2027-01-08T07:00:00+02:00">Jan 8, 2027<br><span>07:00 EET</span></time></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <h3 id="openreview-stages">OpenReview stages</h3>
-    <p class="note">Times below are in Helsinki local time (EET or EEST). Due times are the advertised deadlines. Expiration times show when OpenReview closes each stage.</p>
-    <div class="dates">
-      <div>
-        <span>Reviewer bidding</span>
-        <span>Opens <time datetime="2026-11-23T19:00:00+02:00">Nov 23, 2026 at 19:00 EET</time><br>
-          Due <time datetime="2026-11-27T07:00:00+02:00">Nov 27, 2026 at 07:00 EET</time><br>
-          Expires <time datetime="2026-11-27T07:30:00+02:00">Nov 27, 2026 at 07:30 EET</time></span>
-      </div>
-      <div>
-        <span>Submissions</span>
-        <span>Opens <time datetime="2026-10-16T08:00:00+03:00">Oct 16, 2026 at 08:00 EEST</time><br>
-          Due <time datetime="2026-11-28T13:00:00+02:00">Nov 28, 2026 at 13:00 EET</time><br>
-          Expires <time datetime="2026-11-28T13:30:00+02:00">Nov 28, 2026 at 13:30 EET</time></span>
-      </div>
-      <div>
-        <span>Reviewing</span>
-        <span>Opens <time datetime="2026-12-14T19:00:00+02:00">Dec 14, 2026 at 19:00 EET</time><br>
-          Due <time datetime="2026-12-25T07:00:00+02:00">Dec 25, 2026 at 07:00 EET</time><br>
-          Expires <time datetime="2026-12-25T07:30:00+02:00">Dec 25, 2026 at 07:30 EET</time></span>
-      </div>
-      <div>
-        <span>Commenting</span>
-        <span>Opens <time datetime="2026-12-18T07:00:00+02:00">Dec 18, 2026 at 07:00 EET</time><br>
-          No due date<br>
-          Expires <time datetime="2027-01-01T07:00:00+02:00">Jan 1, 2027 at 07:00 EET</time></span>
-      </div>
-      <div>
-        <span>Decision entry (organizers)</span>
-        <span>Opens <time datetime="2027-01-01T07:00:00+02:00">Jan 1, 2027 at 07:00 EET</time><br>
-          Due <time datetime="2027-01-08T07:00:00+02:00">Jan 8, 2027 at 07:00 EET</time><br>
-          Expires <time datetime="2027-01-18T07:00:00+02:00">Jan 18, 2027 at 07:00 EET</time></span>
-      </div>
-    </div>
+    <dl class="date-milestones">
+      <div><dt>Author notification</dt><dd><span class="tba">To be announced</span></dd></div>
+      <div><dt>Camera-ready deadline</dt><dd><span class="tba">TBA</span></dd></div>
+      <div><dt>Workshop day</dt><dd><time datetime="2027-02-23">Tuesday, February 23, 2027</time></dd></div>
+    </dl>
   </div>
 </section>
 
