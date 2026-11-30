@@ -194,6 +194,7 @@ section.alt { background: var(--bg-alt); }
 .dates div:first-child { border-top: 0; }
 .dates > div > span:first-child { font-weight: 500; }
 .dates > div > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.dates + h3 { margin-top: 1.75rem; }
 .note { color: var(--ink-3); font-size: .88rem; margin-top: 14px; }
 
 /* schedule */
@@ -277,10 +278,10 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Palais des Congrès, Montréal, Canada</li>
         <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Full day, in person</li>
       </ul>
-      <p class="deadline"><strong><a href="#dates">Paper submission deadline extended</a></strong> to <time datetime="2026-11-27T23:00:00-12:00">Friday, November 27, 2026 at 23:00 Anywhere on Earth (AoE)</time> (<time datetime="2026-11-28T12:00:00+01:00">Saturday, November 28 at 12:00 CET</time>).</p>
+      <p class="deadline"><strong>The extended submission window has closed.</strong> <a href="#dates">View important dates</a>.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#cfp">Call for Papers</a>
-        <a class="btn btn-ghost" href="https://openreview.net/group?id=AAAI.org/2027/Workshop/Agentic_Labs">Submit on OpenReview</a>
+        <a class="btn btn-ghost" href="https://openreview.net/group?id=AAAI.org/2027/Workshop/Agentic_Labs">View on OpenReview</a>
         <a class="btn btn-ghost" href="#schedule">View schedule</a>
         <a class="btn btn-ghost" href="#reviewers">Call for Reviewers</a>
       </div>
@@ -399,11 +400,44 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     <div class="dates">
       <div><span>Submission site</span><span><a href="https://openreview.net/group?id=AAAI.org/2027/Workshop/Agentic_Labs">OpenReview</a></span></div>
       <div><span>Extended paper submission deadline</span><span><time datetime="2026-11-27T23:00:00-12:00">Fri, Nov 27, 2026 at 23:00 AoE</time><br><time datetime="2026-11-28T12:00:00+01:00">Sat, Nov 28, 2026 at 12:00 CET</time></span></div>
-      <div><span>Author notification</span><span>Wed, Dec 2, 2026</span></div>
+      <div><span>Author notification</span><span class="tba">To be announced</span></div>
       <div><span>Camera-ready deadline</span><span class="tba">TBA</span></div>
       <div><span>Workshop day</span><span><time datetime="2027-02-23">Tuesday, February 23, 2027</time></span></div>
     </div>
-    <p class="note">Other deadlines follow the <a href="https://aaai.org/conference/aaai/aaai-27/workshops-call/">AAAI-27 workshop program</a> guidelines and are at 23:59 AoE.</p>
+    <h3 id="openreview-stages">OpenReview stages</h3>
+    <p class="note">Times below are in Helsinki local time (EET or EEST). Due times are the advertised deadlines. Expiration times show when OpenReview closes each stage.</p>
+    <div class="dates">
+      <div>
+        <span>Reviewer bidding</span>
+        <span>Opens <time datetime="2026-11-23T19:00:00+02:00">Nov 23, 2026 at 19:00 EET</time><br>
+          Due <time datetime="2026-11-27T07:00:00+02:00">Nov 27, 2026 at 07:00 EET</time><br>
+          Expires <time datetime="2026-11-27T07:30:00+02:00">Nov 27, 2026 at 07:30 EET</time></span>
+      </div>
+      <div>
+        <span>Submissions</span>
+        <span>Opens <time datetime="2026-10-16T08:00:00+03:00">Oct 16, 2026 at 08:00 EEST</time><br>
+          Due <time datetime="2026-11-28T13:00:00+02:00">Nov 28, 2026 at 13:00 EET</time><br>
+          Expires <time datetime="2026-11-28T13:30:00+02:00">Nov 28, 2026 at 13:30 EET</time></span>
+      </div>
+      <div>
+        <span>Reviewing</span>
+        <span>Opens <time datetime="2026-12-14T19:00:00+02:00">Dec 14, 2026 at 19:00 EET</time><br>
+          Due <time datetime="2026-12-25T07:00:00+02:00">Dec 25, 2026 at 07:00 EET</time><br>
+          Expires <time datetime="2026-12-25T07:30:00+02:00">Dec 25, 2026 at 07:30 EET</time></span>
+      </div>
+      <div>
+        <span>Commenting</span>
+        <span>Opens <time datetime="2026-12-18T07:00:00+02:00">Dec 18, 2026 at 07:00 EET</time><br>
+          No due date<br>
+          Expires <time datetime="2027-01-01T07:00:00+02:00">Jan 1, 2027 at 07:00 EET</time></span>
+      </div>
+      <div>
+        <span>Decision entry (organizers)</span>
+        <span>Opens <time datetime="2027-01-01T07:00:00+02:00">Jan 1, 2027 at 07:00 EET</time><br>
+          Due <time datetime="2027-01-08T07:00:00+02:00">Jan 8, 2027 at 07:00 EET</time><br>
+          Expires <time datetime="2027-01-18T07:00:00+02:00">Jan 18, 2027 at 07:00 EET</time></span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -683,7 +717,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <ol>
           <li>Email Prof. Siavash Khajavi and Mrs. Zixuan Liu with your name, affiliation, OpenReview profile and areas of expertise.</li>
           <li>We will send you an invitation through OpenReview.</li>
-          <li>Reviewing takes place after the <a href="#dates">submission deadline</a> and before author notification on December 2, 2026.</li>
+          <li>Reviewing runs <a href="#openreview-stages">December 14–25, 2026</a>.</li>
         </ol>
         <div class="join-contacts">
           <div><strong>Prof. Siavash H. Khajavi</strong><a class="email" href="mailto:siavash.khajavi@aalto.fi">siavash.khajavi@aalto.fi</a></div>
