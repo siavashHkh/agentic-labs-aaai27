@@ -1,0 +1,23 @@
+name: aaai27-foundry-tour
+services:
+  registration:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18089:8080"
+    volumes:
+      - registration_data:/data
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    pids_limit: 96
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/healthz', timeout=3).close()"]
+      interval: 20s
+      timeout: 4s
+      retries: 3
+volumes:
+  registration_data:

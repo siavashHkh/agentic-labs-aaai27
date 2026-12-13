@@ -85,7 +85,7 @@ a:hover { color: var(--accent); }
 .is-dark .theme-btn .sun { display: block; }
 .is-dark .theme-btn .moon { display: none; }
 .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); padding: 6px 10px; font: 500 .9rem "Public Sans", system-ui, sans-serif; cursor: pointer; }
-@media (max-width: 1000px) {
+@media (max-width: 1050px) {
   .menu-btn { display: block; }
   .nav-right { gap: 10px; }
   .nav ul { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px 14px; }
@@ -174,19 +174,10 @@ section.alt { background: var(--bg-alt); }
 @media (max-width: 760px) { .tracks, .review { grid-template-columns: 1fr; } }
 
 /* reviewers */
-.rev-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
-.rev-grid h3 { margin-bottom: 14px; }
-.why { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.why li { padding-left: 18px; position: relative; color: var(--ink-2); }
-.why li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.why strong { color: var(--ink); }
-.join { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; box-shadow: var(--shadow); }
-.join ol { margin: 0 0 18px; padding-left: 20px; color: var(--ink-2); display: grid; gap: 8px; }
-.join-contacts { display: grid; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 18px; }
-.join-contacts div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.reviewer-closed { margin: 0; padding: 10px 0; color: #a71c18; background: #fff0ef; border-bottom: 1px solid #edc0bc; text-align: center; }
+.reviewer-closed .wrap { display: block; }
 .btn-solid { background: var(--accent); color: var(--bg); }
 .btn-solid:hover { background: var(--accent-ink); color: var(--bg); }
-@media (max-width: 860px) { .rev-grid { grid-template-columns: 1fr; gap: 28px; } }
 
 /* dates */
 .date-table { border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; background: var(--surface); }
@@ -240,12 +231,20 @@ section.alt { background: var(--bg-alt); }
 @media (max-width: 760px) { .contact { grid-template-columns: 1fr; } }
 footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--ink-3); font-size: .88rem; }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+/* Next-day tour */
+.tour-promo { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: 20px; margin: 0 0 32px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px 22px; background: var(--surface); }
+.tour-promo p { margin: 0; color: var(--ink-2); }
+.tour-promo .btn { justify-self: start; }
+@media (max-width: 720px) { .tour-promo { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 </style>
 <script>
   try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 </head>
 <body>
+
+<p class="reviewer-closed"><strong class="wrap">The deadline to register as a reviewer has passed. Please do not contact us about signing up to review.</strong></p>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -256,6 +255,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <li><a href="#cfp">Call for Papers</a></li>
       <li><a href="#dates">Dates</a></li>
       <li><a href="#schedule">Schedule</a></li>
+      <li><a href="tour.html">Tour</a></li>
       <li><a href="#speakers">Speakers</a></li>
       <li><a href="#organizers">Organizers</a></li>
       <li><a href="#reviewers">Reviewers</a></li>
@@ -286,7 +286,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
         <a class="btn btn-primary" href="#cfp">Call for Papers</a>
         <a class="btn btn-ghost" href="https://openreview.net/group?id=AAAI.org/2027/Workshop/Agentic_Labs">View on OpenReview</a>
         <a class="btn btn-ghost" href="#schedule">View schedule</a>
-        <a class="btn btn-ghost" href="#reviewers">Call for Reviewers</a>
+        <a class="btn btn-ghost" href="#reviewers">Reviewer information</a>
       </div>
     </div>
 
@@ -437,6 +437,14 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <h2>Tentative schedule</h2>
       <p class="lede"><time datetime="2027-02-23">Tuesday, February 23, 2027</time>. The full-day, in-person program includes invited talks, four oral presentations, two poster sessions and a panel discussion.</p>
     </div>
+
+    <aside class="tour-promo" aria-labelledby="tour-promo-title">
+      <div>
+        <h3 id="tour-promo-title">Concordia Genome Foundry tour · <time datetime="2027-02-24">Wednesday, February 24, 2027</time></h3>
+        <p>Join a guided tour with workstation demonstrations and an optional visit to the bioprocessing facility. Advance registration is required.</p>
+      </div>
+      <a class="btn btn-solid" href="tour.html">Tour details and registration</a>
+    </aside>
     <div class="schedule">
       <div class="session-label">Morning</div>
       <div class="slot"><time>09:00–09:15</time><div class="what">Welcome &amp; Opening Remarks</div></div>
@@ -450,11 +458,11 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <div class="slot talk"><time>13:30–14:00</time><div class="what"><span class="kind">Talk</span><a href="#sp-hattrick">Prof. Jason Hattrick-Simpers</a> <span class="detail">· University of Toronto</span></div></div>
       <div class="slot talk"><time>14:00–14:30</time><div class="what"><span class="kind">Talk</span><a href="#sp-maruyama">Dr. Benji Maruyama</a> <span class="detail">· Air Force Research Laboratory</span></div></div>
       <div class="slot brk"><time>14:30–15:00</time><div class="what"><span class="kind">Break</span>Coffee &amp; Networking</div></div>
-      <div class="slot talk"><time>15:00–15:30</time><div class="what"><span class="kind">Talk</span><a href="#sp-shimizu">Prof. Cogan Matthew Shimizu</a> <span class="detail">· Wright State University</span></div></div>
+      <div class="slot talk"><time>15:00–15:30</time><div class="what"><span class="kind">Talk</span><a href="#sp-zhao">Prof. Huimin Zhao</a> <span class="detail">· University of Illinois Urbana-Champaign</span></div></div>
       <div class="slot oral"><time>15:30–16:10</time><div class="what"><span class="kind">Orals</span>Oral Presentations II <span class="detail">· two selected papers, 20 min each incl. Q&amp;A</span></div></div>
-      <div class="slot panel"><time>16:10–17:10</time><div class="what"><span class="kind">Panel</span>Panel Discussion <span class="detail">· <a href="#sp-holmstrom">Prof. Jan Holmström</a>, <a href="#sp-chang">Prof. Matthew Chang</a>, <a href="#sp-zhao">Prof. Huimin Zhao</a></span></div></div>
+      <div class="slot panel"><time>16:10–17:10</time><div class="what"><span class="kind">Panel</span>Panel Discussion <span class="detail">· <a href="#sp-holmstrom">Prof. Jan Holmström</a>, <a href="#sp-loo">Assoc. Prof. Poh Chueh Loo</a>, <a href="#sp-zhao">Prof. Huimin Zhao</a></span></div></div>
       <div class="slot brk"><time>17:10–18:10</time><div class="what"><span class="kind">Posters</span>Poster Session II</div></div>
-      <div class="slot"><time>18:10–18:30</time><div class="what">Best Student Paper Award &amp; Closing Remarks</div></div>
+      <div class="slot"><time>18:10–18:30</time><div class="what">Best Student Paper Award &amp; Closing Remarks <span class="detail">· <a href="tour.html">Next-day tour details</a></span></div></div>
     </div>
   </div>
 </section>
@@ -507,12 +515,12 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
           <p class="bio">Autonomous Materials Lead in AFRL’s Materials &amp; Manufacturing Directorate. Developed ARES, one of the earliest autonomous research systems for materials, which combines robotics, AI and data science to direct and run experiments autonomously.</p>
         </div>
       </article>
-      <article class="person" id="sp-shimizu">
-        <div class="avatar">CS</div>
+      <article class="person" id="sp-zhao">
+        <div class="avatar">HZ</div>
         <div>
-          <h3><a href="https://cogan-shimizu.github.io/">Prof. Cogan Matthew Shimizu</a></h3>
-          <p class="aff">Wright State University, USA</p>
-          <p class="bio">Assistant Professor of Computer Science and Engineering and Director of the Knowledge and Semantic Technologies (KASTLE) Lab. Works on knowledge graphs, ontology modeling and design patterns, and neurosymbolic AI.</p>
+          <h3><a href="https://chemistry.illinois.edu/zhao5">Prof. Huimin Zhao</a></h3>
+          <p class="aff">University of Illinois Urbana-Champaign, USA</p>
+          <p class="bio">Steven L. Miller Chair Professor of Chemical and Biomolecular Engineering. Integrates synthetic biology, machine learning and lab automation. His group built iBioFAB, which couples computational design with robotic execution of biological workflows.</p>
         </div>
       </article>
       <article class="person" id="sp-taufer">
@@ -527,20 +535,20 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 
     <h2 class="subhead">Panelists</h2>
     <div class="people">
-      <article class="person" id="sp-chang">
-        <div class="avatar">MC</div>
+      <article class="person" id="sp-loo">
+        <div class="avatar">PL</div>
         <div>
-          <h3><a href="https://synbiolab.org/matthew-chang/">Prof. Matthew Chang</a></h3>
+          <h3><a href="https://www.nus.edu.sg/lsi/principal-investigators-syncti/assoc-prof-poh-chueh-loo/">Assoc. Prof. Poh Chueh Loo</a></h3>
           <p class="aff">National University of Singapore</p>
-          <p class="bio">Provost’s Chair Professor of Biochemistry and Executive Director of the National Centre for Engineering Biology, Singapore. Brings extensive biofoundry experience in automated biological experimentation and large-scale research infrastructure.</p>
+          <p class="bio">Associate Professor of Biomedical Engineering. His research spans synthetic biology and biotechnology.</p>
         </div>
       </article>
-      <article class="person" id="sp-zhao">
+      <article class="person">
         <div class="avatar">HZ</div>
         <div>
-          <h3><a href="https://chemistry.illinois.edu/zhao5">Prof. Huimin Zhao</a></h3>
+          <h3><a href="#sp-zhao">Prof. Huimin Zhao</a></h3>
           <p class="aff">University of Illinois Urbana-Champaign, USA</p>
-          <p class="bio">Steven L. Miller Chair Professor of Chemical and Biomolecular Engineering. Integrates synthetic biology, machine learning and lab automation. His group built iBioFAB, which couples computational design with robotic execution of biological workflows.</p>
+          <p class="bio">Also an invited speaker.</p>
         </div>
       </article>
       <article class="person">
@@ -686,34 +694,13 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 </section>
 
 <section class="block" id="reviewers">
-  <div class="wrap rev-grid">
-      <div>
-        <div class="section-head">
-          <p class="eyebrow">Call for reviewers</p>
-          <h2>Help us review</h2>
-          <p class="lede">We are looking for reviewers from both AI and the experimental sciences: multi-agent systems, planning, robotics and embodied AI, world models, and autonomous chemistry, materials science and biology.</p>
-        </div>
-        <h3>Why review</h3>
-        <ul class="why">
-          <li><strong>See new work early.</strong> Read the latest research on autonomous laboratories before it is public.</li>
-          <li><strong>Shape a new community.</strong> Help set the standard for work where agentic AI meets physical experimentation.</li>
-          <li><strong>Cross disciplines.</strong> Papers come from AI, robotics and lab science, so you will see how other fields approach the same problems.</li>
-          <li><strong>Build reviewing experience.</strong> A good opportunity for postdocs and early-career researchers to review for an AAAI workshop.</li>
-        </ul>
-      </div>
-      <aside class="join">
-        <h3>How to join</h3>
-        <ol>
-          <li>Email Prof. Siavash Khajavi and Mrs. Zixuan Liu with your name, affiliation, OpenReview profile and areas of expertise.</li>
-          <li>We will send you an invitation through OpenReview.</li>
-          <li>Reviewing runs <a href="#openreview-stages">December 14–25, 2026</a>.</li>
-        </ol>
-        <div class="join-contacts">
-          <div><strong>Prof. Siavash H. Khajavi</strong><a class="email" href="mailto:siavash.khajavi@aalto.fi">siavash.khajavi@aalto.fi</a></div>
-          <div><strong>Mrs. Zixuan Liu</strong><a class="email" href="mailto:zliu41@tulane.edu">zliu41@tulane.edu</a></div>
-        </div>
-        <a class="btn btn-solid" href="mailto:siavash.khajavi@aalto.fi,zliu41@tulane.edu?subject=Reviewer%20for%20Agentic%20Laboratories%20%40%20AAAI-27">Email us to volunteer</a>
-      </aside>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Reviewer information</h2>
+      <p class="lede">Reviewer registration has closed. Invited reviewers can access their assignments and submit reviews on OpenReview.</p>
+    </div>
+    <p>Reviewing runs <a href="#openreview-stages">December 14–25, 2026</a>.</p>
+    <a class="btn btn-solid" href="https://openreview.net/group?id=AAAI.org/2027/Workshop/Agentic_Labs">OpenReview</a>
   </div>
 </section>
 
