@@ -107,6 +107,7 @@ a:hover { color: var(--accent); }
 .hero .deadline a { color: inherit; }
 .cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 460px; }
 .cta .btn { text-align: center; }
+.cta .tour-cta { grid-column: 1 / -1; }
 @media (max-width: 420px) { .cta { grid-template-columns: 1fr; } }
 .btn { display: inline-block; padding: 11px 20px; border: 1px solid transparent; border-radius: 8px; font-weight: 600; font-size: .95rem; text-decoration: none; }
 .btn-primary { background: #2bb3a1; color: #06201d; }
@@ -283,7 +284,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       </ul>
       <p class="deadline"><strong>The extended submission window has closed.</strong> <a href="#dates">View important dates</a>.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#cfp">Call for Papers</a>
+        <a class="btn btn-primary tour-cta" href="tour.html">Lab Tour on Feb. 24th</a>
+        <a class="btn btn-ghost" href="#cfp">Call for Papers</a>
         <a class="btn btn-ghost" href="https://openreview.net/group?id=AAAI.org/2027/Workshop/Agentic_Labs">View on OpenReview</a>
         <a class="btn btn-ghost" href="#schedule">View schedule</a>
         <a class="btn btn-ghost" href="#reviewers">Reviewer information</a>
